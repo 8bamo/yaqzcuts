@@ -1,0 +1,986 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yaqzcutz | The Precisionist</title>
+  <style>
+    :root {
+      --bg: #0d1017;
+      --bg-elevated: #151924;
+      --panel: #1b2030;
+      --panel-strong: #23293b;
+      --text: #f6efe9;
+      --muted: #bcafa9;
+      --line: rgba(255, 215, 210, 0.12);
+      --red: #e21e26;
+      --red-soft: #f6b1a7;
+      --blue: #0059b3;
+      --cyan: #00f2ea;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --radius: 28px;
+      --header-height: 76px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(226, 30, 38, 0.18), transparent 32%),
+        radial-gradient(circle at top right, rgba(0, 89, 179, 0.14), transparent 28%),
+        linear-gradient(180deg, #090b11 0%, var(--bg) 28%, #090b11 100%);
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(circle at center, black 48%, transparent 90%);
+      opacity: 0.18;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--header-height);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(7, 10, 16, 0.82);
+      backdrop-filter: blur(18px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .menu-toggle,
+    .chip-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 48px;
+      min-height: 48px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      transition: transform 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out;
+    }
+
+    .menu-toggle:hover,
+    .chip-link:hover,
+    .button-secondary:hover,
+    .button-primary:hover,
+    .social a:hover,
+    .nav-panel a:hover {
+      transform: translateY(-2px);
+    }
+
+    .menu-lines {
+      width: 18px;
+      height: 14px;
+      display: grid;
+      align-content: space-between;
+    }
+
+    .menu-lines span {
+      display: block;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--red-soft);
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--shadow);
+      flex: none;
+    }
+
+    .brand-copy strong,
+    .hero-copy h1,
+    .section-heading h2,
+    .cta-panel h2,
+    .service-card h3 {
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 1.35rem;
+      line-height: 0.95;
+      color: #fff3ee;
+    }
+
+    .brand-copy span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .desktop-nav a {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .button-primary,
+    .button-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      padding: 0 24px;
+      border-radius: 18px;
+      transition: transform 180ms ease-out, filter 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out;
+    }
+
+    .button-primary {
+      color: #fff6f4;
+      background: linear-gradient(135deg, var(--red-soft), var(--red));
+      box-shadow: 0 16px 36px rgba(226, 30, 38, 0.28);
+    }
+
+    .button-secondary {
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .hero {
+      padding: 54px 0 34px;
+    }
+
+    .hero-frame {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      min-height: calc(100dvh - var(--header-height) - 36px);
+      padding: 24px;
+      border: 1px solid rgba(142, 136, 132, 0.24);
+      border-radius: 36px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)),
+        rgba(16, 19, 29, 0.82);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(125deg, rgba(226, 30, 38, 0.14), transparent 32%, rgba(0, 89, 179, 0.1) 78%, transparent 100%);
+    }
+
+    .hero-media {
+      position: relative;
+      min-height: 620px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(0, 242, 234, 0.18), transparent 30%),
+        radial-gradient(circle at 82% 20%, rgba(226, 30, 38, 0.32), transparent 36%),
+        linear-gradient(180deg, rgba(7, 10, 18, 0.2), rgba(7, 10, 18, 0.82)),
+        url("./logo.jpeg") center/cover no-repeat;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
+    }
+
+    .hero-media::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(9, 12, 18, 0.1), rgba(9, 12, 18, 0.78)),
+        radial-gradient(circle at bottom center, transparent 35%, rgba(9, 12, 18, 0.92));
+    }
+
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: auto 24px 24px auto;
+      width: 124px;
+      height: 124px;
+      border-radius: 30px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.04)),
+        rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .barber-pole {
+      position: absolute;
+      left: 24px;
+      top: 24px;
+      width: 90px;
+      height: 280px;
+      border-radius: 999px;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          #e21e26 0 14px,
+          #f8f5f1 14px 28px,
+          #0059b3 28px 42px
+        );
+      box-shadow: 0 0 0 8px rgba(12, 14, 22, 0.48);
+      opacity: 0.88;
+    }
+
+    .hero-copy {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px 8px 24px 12px;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 44px;
+      height: 2px;
+      background: var(--cyan);
+      border-radius: 999px;
+    }
+
+    .hero-copy h1 {
+      margin: 0;
+      font-size: clamp(3.8rem, 7vw, 7.6rem);
+      line-height: 0.9;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-copy h1 span {
+      color: var(--red-soft);
+    }
+
+    .hero-copy p {
+      max-width: 36rem;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.7;
+      text-wrap: pretty;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      font-size: 1.9rem;
+      color: #fff7f5;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-wrap: pretty;
+    }
+
+    .section {
+      padding: 34px 0 0;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(2.4rem, 5vw, 4.4rem);
+      line-height: 0.92;
+    }
+
+    .section-heading p {
+      max-width: 32rem;
+      margin: 12px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+      text-wrap: pretty;
+    }
+
+    .section-heading em {
+      color: var(--cyan);
+      font-style: normal;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-card,
+    .studio-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      box-shadow: var(--shadow);
+    }
+
+    .service-card {
+      min-height: 320px;
+      padding: 26px;
+      display: flex;
+      align-items: end;
+      background-size: cover;
+      background-position: center;
+      isolation: isolate;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(12, 15, 22, 0.04), rgba(12, 15, 22, 0.9));
+    }
+
+    .service-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.14), transparent 28%);
+      opacity: 0.8;
+    }
+
+    .service-card.large {
+      grid-column: span 7;
+      min-height: 420px;
+      background-image:
+        linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.02)),
+        url("./logo.jpeg");
+    }
+
+    .service-card.medium {
+      grid-column: span 5;
+      background:
+        radial-gradient(circle at top right, rgba(0, 89, 179, 0.28), transparent 30%),
+        linear-gradient(180deg, rgba(23, 28, 40, 0.65), rgba(12, 15, 22, 0.88));
+    }
+
+    .service-card.small {
+      grid-column: span 4;
+      background:
+        radial-gradient(circle at top left, rgba(0, 242, 234, 0.18), transparent 28%),
+        linear-gradient(180deg, rgba(23, 28, 40, 0.65), rgba(12, 15, 22, 0.9));
+    }
+
+    .service-content {
+      max-width: 28rem;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: #fff7f6;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .service-card h3 {
+      margin: 16px 0 10px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 0.94;
+    }
+
+    .service-card p,
+    .studio-card p,
+    .cta-panel p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      text-wrap: pretty;
+    }
+
+    .studio-card {
+      grid-column: span 8;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 20px;
+      min-height: 290px;
+      padding: 30px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03)),
+        rgba(27, 32, 48, 0.85);
+    }
+
+    .studio-card h3 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 0.95;
+    }
+
+    .studio-pole {
+      height: 100%;
+      min-height: 170px;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at center, rgba(255,255,255,0.14), transparent 58%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(226, 30, 38, 0.98) 0 16px,
+          rgba(250, 244, 239, 0.98) 16px 32px,
+          rgba(0, 89, 179, 0.98) 32px 48px
+        );
+      box-shadow: inset 0 0 0 12px rgba(17, 19, 28, 0.3);
+    }
+
+    .experience-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .experience-list span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.82rem;
+      color: #f6ebe6;
+      text-transform: uppercase;
+    }
+
+    .cta {
+      padding: 34px 0 70px;
+    }
+
+    .cta-panel {
+      position: relative;
+      overflow: hidden;
+      padding: 42px;
+      border-radius: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(226, 30, 38, 0.18), transparent 28%),
+        radial-gradient(circle at 80% 80%, rgba(0, 242, 234, 0.12), transparent 24%),
+        linear-gradient(180deg, rgba(28, 33, 48, 0.94), rgba(14, 17, 27, 0.98));
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .cta-panel h2 {
+      margin: 0;
+      font-size: clamp(2.8rem, 5vw, 5rem);
+      line-height: 0.92;
+    }
+
+    .cta-panel p {
+      max-width: 40rem;
+      margin: 18px auto 0;
+    }
+
+    .cta-panel .button-primary {
+      margin-top: 24px;
+      min-width: 240px;
+    }
+
+    .footer {
+      padding: 0 0 46px;
+    }
+
+    .footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 22px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .footer-copy {
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-wrap: pretty;
+    }
+
+    .social {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
+      color: #fff6f4;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      transition: transform 180ms ease-out, background-color 180ms ease-out;
+    }
+
+    .nav-panel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(320px, calc(100% - 24px));
+      padding: 24px;
+      background: rgba(9, 12, 18, 0.97);
+      border-right: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+      transform: translateX(-100%);
+      transition: transform 180ms ease-out;
+      z-index: 60;
+    }
+
+    .nav-panel.open {
+      transform: translateX(0);
+    }
+
+    .nav-panel .brand {
+      margin-bottom: 18px;
+    }
+
+    .nav-panel nav {
+      display: grid;
+      gap: 10px;
+    }
+
+    .nav-panel a {
+      display: flex;
+      align-items: center;
+      min-height: 52px;
+      padding: 0 16px;
+      border-radius: 18px;
+      color: #f7ece7;
+      background: rgba(255,255,255,0.04);
+      transition: transform 180ms ease-out, background-color 180ms ease-out;
+    }
+
+    .nav-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 9, 0.62);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease-out;
+      z-index: 55;
+    }
+
+    .nav-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (max-width: 980px) {
+      .desktop-nav {
+        display: none;
+      }
+
+      .hero-frame,
+      .studio-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        padding: 12px 0 0;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card.large,
+      .service-card.medium,
+      .service-card.small,
+      .studio-card {
+        grid-column: auto;
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --header-height: 70px;
+      }
+
+      .shell {
+        width: min(100% - 20px, 1180px);
+      }
+
+      .topbar-inner {
+        gap: 10px;
+      }
+
+      .brand-copy span,
+      .footer-copy {
+        font-size: 0.8rem;
+      }
+
+      .brand-copy strong {
+        font-size: 1.12rem;
+      }
+
+      .topbar .button-primary {
+        min-height: 48px;
+        padding: 0 18px;
+      }
+
+      .hero {
+        padding-top: 24px;
+      }
+
+      .hero-frame {
+        padding: 16px;
+        border-radius: 28px;
+        min-height: auto;
+      }
+
+      .hero-media {
+        min-height: 420px;
+      }
+
+      .barber-pole {
+        width: 62px;
+        height: 190px;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .cta-panel,
+      .studio-card,
+      .service-card,
+      .footer-bar {
+        border-radius: 24px;
+      }
+
+      .cta-panel,
+      .studio-card {
+        padding: 24px;
+      }
+
+      .footer-bar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .topbar .button-primary {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation">
+          <span class="menu-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+        <div class="brand-badge">
+          <img src="./logo.jpeg" alt="Yaqzcutz logo">
+        </div>
+        <div class="brand-copy">
+          <strong>Yaqzcutz</strong>
+          <span>The Precisionist</span>
+        </div>
+      </div>
+      <div class="desktop-nav" aria-label="Primary navigation">
+        <a class="chip-link" href="#services">Services</a>
+        <a class="chip-link" href="#experience">Experience</a>
+        <a class="chip-link" href="#booking">Booking</a>
+        <a class="button-primary" href="https://www.tiktok.com/@yaqzthebarber?lang=de" target="_blank" rel="noreferrer">Book Now</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-backdrop" id="nav-backdrop"></div>
+  <aside class="nav-panel" id="nav-panel" aria-hidden="true">
+    <div class="brand">
+      <div class="brand-badge">
+        <img src="./logo.jpeg" alt="Yaqzcutz logo">
+      </div>
+      <div class="brand-copy">
+        <strong>Yaqzcutz</strong>
+        <span>The Precisionist</span>
+      </div>
+    </div>
+    <nav aria-label="Mobile navigation">
+      <a href="#top">Home</a>
+      <a href="#services">Services</a>
+      <a href="#experience">Experience</a>
+      <a href="#booking">Booking</a>
+    </nav>
+  </aside>
+
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero-frame">
+        <div class="hero-media" aria-hidden="true">
+          <div class="barber-pole"></div>
+        </div>
+        <div class="hero-copy">
+          <div class="eyebrow">Urban Grooming Studio</div>
+          <h1>Yaqzcutz <span>The Precisionist</span></h1>
+          <p>
+            Mastering the modern silhouette with surgical fades, controlled beard architecture,
+            and razor-clean detailing for clients who want presence before they speak.
+          </p>
+          <div class="hero-actions">
+            <a class="button-primary" href="#booking">Book an Appointment</a>
+            <a class="button-secondary" href="#services">View Portfolio Style</a>
+          </div>
+          <div class="hero-stats" aria-label="Studio highlights">
+            <div class="stat">
+              <strong>12+</strong>
+              <span>Years shaping clean profiles and sharp outlines.</span>
+            </div>
+            <div class="stat">
+              <strong>24/7</strong>
+              <span>Easy digital booking flow for fast repeat sessions.</span>
+            </div>
+            <div class="stat">
+              <strong>1:1</strong>
+              <span>Focused chair time with detail-first finishing.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <h2>Crafting The <em>Standard</em></h2>
+            <p>
+              The layout follows your reference: dark editorial surfaces, barber-pole accents,
+              and a modular service grid that reads like a premium studio system.
+            </p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card large">
+            <div class="service-content">
+              <span class="kicker">Signature Fade</span>
+              <h3>Elite Fades</h3>
+              <p>
+                Skin fades, drop fades, and crisp taper work tuned for symmetry, texture, and a finish
+                that stays sharp between visits.
+              </p>
+            </div>
+          </article>
+
+          <article class="service-card medium">
+            <div class="service-content">
+              <span class="kicker">Face Structure</span>
+              <h3>Beard Sculpting</h3>
+              <p>
+                Defined cheek lines, balanced shape, and clean perimeter work that reinforces the jawline
+                instead of just trimming around it.
+              </p>
+            </div>
+          </article>
+
+          <article class="service-card small">
+            <div class="service-content">
+              <span class="kicker">Razor Detail</span>
+              <h3>Sharp Outlines</h3>
+              <p>Forehead lines, neckline cleanup, and finishing passes that hold under close inspection.</p>
+            </div>
+          </article>
+
+          <article class="studio-card" id="experience">
+            <div>
+              <h3>The Studio Experience</h3>
+              <p>
+                More than a haircut: a controlled atmosphere with a strong visual identity, polished service flow,
+                and the confidence boost people expect from a high-end urban barbershop.
+              </p>
+              <div class="experience-list" aria-label="Studio amenities">
+                <span>Instant Booking</span>
+                <span>Premium Consult</span>
+                <span>Refreshments</span>
+                <span>Wi-Fi Access</span>
+              </div>
+            </div>
+            <div class="studio-pole" aria-hidden="true"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="booking">
+      <div class="shell">
+        <div class="cta-panel">
+          <h2>Ready For The Precision?</h2>
+          <p>
+            Secure a slot and turn the reference aesthetic into a working front door for the brand.
+            This version is production-friendly, responsive, and easy to wire into real booking links next.
+          </p>
+          <a class="button-primary" href="https://www.tiktok.com/@yaqzthebarber?lang=de" target="_blank" rel="noreferrer">Book via TikTok</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-bar">
+      <div class="footer-copy">© 2026 Yaqzcutz Barber Studio. Precision-led cuts for a modern city profile.</div>
+      <div class="social" aria-label="Social links">
+        <a href="https://www.tiktok.com/@yaqzthebarber?lang=de" target="_blank" rel="noreferrer">TikTok</a>
+        <a href="#">Instagram</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById("menu-toggle");
+    const panel = document.getElementById("nav-panel");
+    const backdrop = document.getElementById("nav-backdrop");
+    const links = panel.querySelectorAll("a");
+
+    function setOpen(isOpen) {
+      panel.classList.toggle("open", isOpen);
+      backdrop.classList.toggle("open", isOpen);
+      panel.setAttribute("aria-hidden", String(!isOpen));
+      toggle.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    toggle.addEventListener("click", () => {
+      setOpen(!panel.classList.contains("open"));
+    });
+
+    backdrop.addEventListener("click", () => setOpen(false));
+    links.forEach((link) => link.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    });
+  </script>
+</body>
+</html>
+
